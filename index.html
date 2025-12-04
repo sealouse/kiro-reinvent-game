@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiro Shooting Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen">
+            <h1>KIRO SHOOTING GAME</h1>
+            <p>Click on Kiro as fast as you can!</p>
+            <p>Get 10 combos to gain an extra life</p>
+            <button id="start-button" class="primary-button">START GAME</button>
+            <button id="view-leaderboard-button" class="secondary-button">VIEW LEADERBOARD</button>
+            
+            <!-- Rules Section -->
+            <div id="rules-section">
+                <h3>GHOST TYPES</h3>
+                <div class="rules-list">
+                    <div class="rule-item">
+                        <span class="ghost-indicator red-ghost">●</span>
+                        <span class="rule-text"><strong>Red Ghost:</strong> Lose 1 life</span>
+                    </div>
+                    <div class="rule-item">
+                        <span class="ghost-indicator orange-ghost">●</span>
+                        <span class="rule-text"><strong>Orange Ghost:</strong> Faster spawns</span>
+                    </div>
+                    <div class="rule-item">
+                        <span class="ghost-indicator green-ghost">●</span>
+                        <span class="rule-text"><strong>Green Ghost:</strong> Slower spawns</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Leaderboard Modal -->
+        <div id="leaderboard-modal" class="modal hidden">
+            <div class="modal-overlay"></div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>TOP 10 HIGH SCORES</h2>
+                    <button id="close-leaderboard-button" class="close-button">&times;</button>
+                </div>
+                <div id="modal-scores-list" class="scores-list"></div>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen hidden">
+            <div id="hud">
+                <div class="hud-item">Score: <span id="score">0</span></div>
+                <div class="hud-item">Lives: <span id="lives">3</span></div>
+                <div class="hud-item">Combo: <span id="combo">0</span></div>
+            </div>
+            <canvas id="game-canvas"></canvas>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="gameover-screen" class="screen hidden">
+            <h1>GAME OVER</h1>
+            <p>Your Score: <span id="final-score">0</span></p>
+            <div id="name-input-container">
+                <input type="text" id="player-name" placeholder="Enter your name" maxlength="20">
+                <button id="submit-score" class="primary-button">SUBMIT SCORE</button>
+            </div>
+            <div id="scoreboard">
+                <h2>TOP 10 HIGH SCORES</h2>
+                <div id="scores-list"></div>
+            </div>
+            <button id="restart-button" class="primary-button">PLAY AGAIN</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
